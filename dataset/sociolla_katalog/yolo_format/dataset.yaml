@@ -1,0 +1,8 @@
+names:
+  0: brand
+  1: netto
+  2: product_type
+path: ./dataset/sociolla_katalog/yolo_format
+test: images/test
+train: images/train
+val: images/val

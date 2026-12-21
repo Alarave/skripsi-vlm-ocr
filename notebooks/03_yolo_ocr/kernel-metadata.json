@@ -1,0 +1,15 @@
+{
+  "id": "pamoriarty/e2-p1-p5-yolov11m-paddleocr",
+  "title": "E2 P1-P5 YOLOv11m + PaddleOCR",
+  "code_file": "03_yolov11_paddleocr_p1_p5.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["pamoriarty/sociolla-catalog"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

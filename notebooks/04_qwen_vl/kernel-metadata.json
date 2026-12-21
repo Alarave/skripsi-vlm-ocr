@@ -1,0 +1,17 @@
+{
+  "id": "pamoriarty/e4a-qwen2-vl-qlora-train",
+  "title": "E4a Qwen2-VL QLoRA Train",
+  "code_file": "04a_qwen2_vl_qlora_train.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "pamoriarty/sociolla-catalog"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

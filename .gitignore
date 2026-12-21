@@ -1,0 +1,15 @@
+.env
+*.key
+*.pem
+credentials.json
+kaggle.json
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+outputs/
+runs/
+work_p1_p5/
+configs/
+adapters/
+*.pt
+*.zip
