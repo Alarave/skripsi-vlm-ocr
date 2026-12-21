@@ -77,6 +77,6 @@ $env:SOCIOLLA_DATASET_DIR = "D:\path\ke\sociolla_katalog"
 ## Urutan Menjalankan
 
 - `nb03`: `notebooks/03_yolo_ocr/03_paddleocr_e2_p1_p5.ipynb` atau `03_yolov11_paddleocr_p1_p5.ipynb`
-- `nb04`: `notebooks/04_qwen_vl/04_qwen2_vl_zeroshot_baseline.ipynb`, atau `04a_qwen2_vl_qlora_train.ipynb` lalu `04b_qwen2_vl_qlora_eval.ipynb`
+- `nb04`: `notebooks/04_qwen_vl/04_qwen2_vl_zeroshot_baseline.ipynb`, lalu `04_qwen2_vl_qlora_finetuning.ipynb`
 
 Jika VRAM GPU <= 12 GB, turunkan `batch` YOLOv11m ke `8` dan `MAX_PIXELS` Qwen2-VL ke `512 * 28 * 28` atau `768 * 28 * 28`.

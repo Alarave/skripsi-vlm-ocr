@@ -14,8 +14,7 @@ Saat pengguna membuka repositori ini dan meminta "jalankan semua" / "bantu runni
   - `03_yolov11_paddleocr_p1_p5.ipynb` (`yolo`)
 - `notebooks/04_qwen_vl/` - eksperimen cabang VLM (Qwen2-VL-7B Zero-Shot & QLoRA):
   - `04_qwen2_vl_zeroshot_baseline.ipynb` (`qwen-zeroshot`)
-  - `04a_qwen2_vl_qlora_train.ipynb` (`qwen-qlora`)
-  - `04b_qwen2_vl_qlora_eval.ipynb` (`qwen-qlora`)
+  - `04_qwen2_vl_qlora_finetuning.ipynb` (`qwen-qlora`, gabungan training `P1`-`P5` + evaluasi `val`/`test` `P1`-`P5`)
 - `run_all.py` - auto-runner Python lintas platform (deteksi GPU/VRAM, set `SOCIOLLA_DATASET_DIR`, daftarkan kernelspec terisolasi `skripsi-vlm-ocr`, streaming log ke `outputs/logs/`, eksekusi via `jupyter nbconvert --execute`, gabung ringkasan ke `outputs/run_summary.json`, dan simpan notebook hasil ke `outputs/executed/`).
 - `run.ps1` / `run.bat` - launcher sekali klik Windows (cek Python, buat `.venv`, install dependensi per grup `nb03`/`nb04`, lalu jalankan `run_all.py`).
 
@@ -54,7 +53,7 @@ Saat pengguna membuka repositori ini dan meminta "jalankan semua" / "bantu runni
 
 - Jika **VRAM GPU <= 12 GB** atau muncul error `CUDA out of memory`:
   - `notebooks/03_yolo_ocr/03_yolov11_paddleocr_p1_p5.ipynb`: pada sel `YOLO_CFG`, ubah `"batch": 16 if CUDA else 2` menjadi `8` (atau `4` jika masih OOM).
-  - Notebook `04_*` (`04_qwen2_vl_zeroshot_baseline.ipynb`, `04a_qwen2_vl_qlora_train.ipynb`, `04b_qwen2_vl_qlora_eval.ipynb`): pada sel konfigurasi, ubah `MAX_PIXELS = 1024 * 28 * 28` menjadi `512 * 28 * 28` atau `768 * 28 * 28` (`MIN_PIXELS = 256 * 28 * 28`).
+  - Notebook `04_*` (`04_qwen2_vl_zeroshot_baseline.ipynb`, `04_qwen2_vl_qlora_finetuning.ipynb`): pada sel konfigurasi, ubah `MAX_PIXELS = 1024 * 28 * 28` menjadi `512 * 28 * 28` atau `768 * 28 * 28` (`MIN_PIXELS = 256 * 28 * 28`).
   - Catat perubahan parameter yang dilakukan agar pemilik repo tahu konfigurasi persisnya.
 - Seluruh notebook sudah otomatis mendeteksi `dataset/sociolla_katalog` atau membaca env `SOCIOLLA_DATASET_DIR`.
 
@@ -63,7 +62,7 @@ Saat pengguna membuka repositori ini dan meminta "jalankan semua" / "bantu runni
 - `nb03` membutuhkan `paddleocr>=2.7,<3` (jangan pakai PaddleOCR 3.x karena API berbeda).
 - `nb04` (QLoRA) membutuhkan `unsloth`, `transformers==4.57.6`, `qwen-vl-utils`, serta `--no-deps trl==0.22.2 torchao>=0.16.0`.
 - Pastikan `torch` yang terpasang mendukung CUDA (`python -c "import torch; print(torch.cuda.is_available())"`).
-- `04b_qwen2_vl_qlora_eval.ipynb` membaca adapter dari `outputs/models/qwen2vl-qlora-sociolla/` hasil `04a_qwen2_vl_qlora_train.ipynb`.
+- `04_qwen2_vl_qlora_finetuning.ipynb` menyimpan adapter ke `outputs/models/qwen2vl-qlora-sociolla/`.
 
 ## Batasan Wajib (Guardrails)
 

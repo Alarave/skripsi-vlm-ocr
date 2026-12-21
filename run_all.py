@@ -29,21 +29,16 @@ SUITES: dict[str, list[str]] = {
         "notebooks/03_yolo_ocr/03_yolov11_paddleocr_p1_p5.ipynb",
     ],
     "qwen-zeroshot": ["notebooks/04_qwen_vl/04_qwen2_vl_zeroshot_baseline.ipynb"],
-    "qwen-qlora": [
-        "notebooks/04_qwen_vl/04a_qwen2_vl_qlora_train.ipynb",
-        "notebooks/04_qwen_vl/04b_qwen2_vl_qlora_eval.ipynb",
-    ],
+    "qwen-qlora": ["notebooks/04_qwen_vl/04_qwen2_vl_qlora_finetuning.ipynb"],
     "nb04": [
         "notebooks/04_qwen_vl/04_qwen2_vl_zeroshot_baseline.ipynb",
-        "notebooks/04_qwen_vl/04a_qwen2_vl_qlora_train.ipynb",
-        "notebooks/04_qwen_vl/04b_qwen2_vl_qlora_eval.ipynb",
+        "notebooks/04_qwen_vl/04_qwen2_vl_qlora_finetuning.ipynb",
     ],
     "all": [
         "notebooks/03_yolo_ocr/03_paddleocr_e2_p1_p5.ipynb",
         "notebooks/03_yolo_ocr/03_yolov11_paddleocr_p1_p5.ipynb",
         "notebooks/04_qwen_vl/04_qwen2_vl_zeroshot_baseline.ipynb",
-        "notebooks/04_qwen_vl/04a_qwen2_vl_qlora_train.ipynb",
-        "notebooks/04_qwen_vl/04b_qwen2_vl_qlora_eval.ipynb",
+        "notebooks/04_qwen_vl/04_qwen2_vl_qlora_finetuning.ipynb",
     ],
 }
 
