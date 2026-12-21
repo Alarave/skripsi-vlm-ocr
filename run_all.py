@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import time
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -287,6 +288,31 @@ def run_notebook(nb_rel: str, timeout: int, env: dict[str, str]) -> dict[str, ob
     }
 
 
+def bundle_outputs() -> Path | None:
+    """Kemas seluruh hasil eksperimen (tanpa duplikasi citra mentah work_p1_p5) ke satu arsip zip."""
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    zip_path = ROOT / f"hasil_skripsi_vlm_ocr_{ts}.zip"
+    include_dirs = (ROOT / "outputs", ROOT / "runs", ROOT / "configs")
+    added = 0
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for base in include_dirs:
+            if not base.exists():
+                continue
+            for p in sorted(base.rglob("*")):
+                if not p.is_file():
+                    continue
+                if p.name == "last.pt":
+                    continue
+                zf.write(p, p.relative_to(ROOT))
+                added += 1
+    if added == 0:
+        zip_path.unlink(missing_ok=True)
+        return None
+    size_mb = zip_path.stat().st_size / (1024 ** 2)
+    print(f"[bundle] {added} file dikemas -> {zip_path.name} ({size_mb:.1f} MB)", flush=True)
+    return zip_path
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Auto-runner eksperimen skripsi-vlm-ocr")
     parser.add_argument("--suite", choices=sorted(SUITES.keys()), default="all", help="Kelompok notebook")
@@ -294,6 +320,7 @@ def main() -> int:
     parser.add_argument("--skip-done", action="store_true", help="Lewati notebook yang sudah ada di outputs/executed/")
     parser.add_argument("--dry-run", action="store_true", help="Tampilkan rencana tanpa menjalankan notebook")
     parser.add_argument("--timeout", type=int, default=0, help="Timeout per sel (detik, 0=tanpa batas)")
+    parser.add_argument("--no-bundle", action="store_true", help="Jangan buat arsip zip hasil akhir")
     args = parser.parse_args()
 
     print(f"[repo] {ROOT}")
@@ -370,6 +397,8 @@ def main() -> int:
             break
 
     print(f"\n[summary] Disimpan ke {SUMMARY_PATH.relative_to(ROOT)}")
+    if not args.no_bundle:
+        bundle_outputs()
     return 1 if failed else 0
 
 

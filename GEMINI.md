@@ -73,9 +73,8 @@ Saat pengguna membuka repositori ini dan meminta "jalankan semua" / "bantu runni
 
 ## Hasil yang Harus Dikirim Balik ke Pemilik Repo
 
-Setelah selesai, rangkum status `PASS`/`FAIL` tiap notebook beserta VRAM GPU dan perubahan parameter (jika ada), lalu sarankan pengguna mengirim kembali:
-- `outputs/run_summary.json`
-- `outputs/executed/*.ipynb`
-- `outputs/tables/`, `outputs/figures/`, dan `outputs/logs/`
-- `outputs/models/qwen2vl-qlora-sociolla/` (atau `.zip`-nya bila diminta pemilik repo)
-- `work_p1_p5/` atau `runs/` bila diminta pemilik repo
+Setelah selesai, `run_all.py` otomatis mengemas seluruh hasil (`outputs/`, `runs/` tanpa `last.pt`, dan `configs/`) ke **satu file arsip**:
+
+- `hasil_skripsi_vlm_ocr_<timestamp>.zip` di root repositori (berisi `run_summary.json`, `executed/*.ipynb`, `logs/*.log`, `tables/`, `figures/`, `models/qwen2vl-qlora-sociolla/`, `runs/` dengan `best.pt` dan grafik YOLO, serta `configs/`).
+
+Rangkum status `PASS`/`FAIL` tiap notebook beserta VRAM GPU dan perubahan parameter (jika ada), lalu sarankan pengguna mengirim file `.zip` tersebut ke pemilik repo via Google Drive / flashdisk (jangan di-push ke Git karena `.gitignore` sengaja mengabaikan `*.zip` dan `*.pt`). Pass `--no-bundle` hanya jika tidak ingin membuat zip.

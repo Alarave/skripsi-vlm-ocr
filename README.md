@@ -12,6 +12,7 @@ Repositori privat untuk menjalankan eksperimen `nb03` (YOLOv11m + PaddleOCR) dan
    - `outputs/run_summary.json`
    - `outputs/executed/*.ipynb`
    - `outputs/logs/*.log`
+   - `hasil_skripsi_vlm_ocr_<timestamp>.zip` (paket lengkap `outputs/`, `runs/` dengan `best.pt` tanpa `last.pt`, dan `configs/` untuk dikirim balik via Google Drive)
 
 2. **Pilihan suite bertahap**:
    ```powershell
