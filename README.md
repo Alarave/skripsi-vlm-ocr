@@ -8,9 +8,10 @@ Repositori privat untuk menjalankan eksperimen `nb03` (YOLOv11m + PaddleOCR) dan
    ```powershell
    .\run.ps1 -Suite all
    ```
-   Skrip otomatis membuat `.venv`, memasang dependensi saat pertama kali, mengecek GPU/VRAM, menjalankan seluruh notebook berurutan (`nb03` lalu `nb04`), dan menyimpan hasil ke:
+   Skrip otomatis membuat `.venv`, memasang dependensi per grup (`nb03`/`nb04`), mengecek GPU/VRAM, mendaftarkan kernel Jupyter terisolasi, menjalankan seluruh notebook berurutan (`nb03` lalu `nb04`) dengan output live, dan menyimpan hasil ke:
    - `outputs/run_summary.json`
    - `outputs/executed/*.ipynb`
+   - `outputs/logs/*.log`
 
 2. **Pilihan suite bertahap**:
    ```powershell
@@ -57,13 +58,14 @@ skripsi-vlm-ocr/
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pip install ultralytics rapidocr-onnxruntime rapidfuzz ipykernel jupyter
+pip install ultralytics rapidocr-onnxruntime paddlepaddle "paddleocr>=2.7,<3" rapidfuzz ipykernel jupyter nbconvert
 ```
 
 Tambahan untuk `nb04` (Qwen2-VL + QLoRA):
 
 ```powershell
 pip install unsloth transformers==4.57.6 qwen-vl-utils
+pip install --no-deps trl==0.22.2 "torchao>=0.16.0"
 ```
 
 Seluruh notebook mendeteksi `dataset/sociolla_katalog` secara otomatis dari folder repositori ini. Jika dataset dipindah ke folder lain, set env:

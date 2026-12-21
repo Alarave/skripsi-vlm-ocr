@@ -16,8 +16,8 @@ Saat pengguna membuka repositori ini dan meminta "jalankan semua" / "bantu runni
   - `04_qwen2_vl_zeroshot_baseline.ipynb` (`qwen-zeroshot`)
   - `04a_qwen2_vl_qlora_train.ipynb` (`qwen-qlora`)
   - `04b_qwen2_vl_qlora_eval.ipynb` (`qwen-qlora`)
-- `run_all.py` - auto-runner Python lintas platform (deteksi GPU/VRAM, set `SOCIOLLA_DATASET_DIR`, eksekusi via `jupyter nbconvert --execute`, simpan log ke `outputs/run_summary.json` dan notebook hasil ke `outputs/executed/`).
-- `run.ps1` / `run.bat` - launcher sekali klik Windows (buat `.venv`, install dependensi pertama kali, lalu jalankan `run_all.py`).
+- `run_all.py` - auto-runner Python lintas platform (deteksi GPU/VRAM, set `SOCIOLLA_DATASET_DIR`, daftarkan kernelspec terisolasi `skripsi-vlm-ocr`, streaming log ke `outputs/logs/`, eksekusi via `jupyter nbconvert --execute`, gabung ringkasan ke `outputs/run_summary.json`, dan simpan notebook hasil ke `outputs/executed/`).
+- `run.ps1` / `run.bat` - launcher sekali klik Windows (cek Python, buat `.venv`, install dependensi per grup `nb03`/`nb04`, lalu jalankan `run_all.py`).
 
 ## Cara Menjalankan (Prioritas)
 
@@ -34,7 +34,7 @@ Saat pengguna membuka repositori ini dan meminta "jalankan semua" / "bantu runni
      ```powershell
      .\run.ps1 -Suite all
      ```
-   - Atau jalankan bertahap jika ingin aman:
+   - Atau jalankan bertahap jika ingin aman (marker dependensi `nb03` dan `nb04` terpisah otomatis):
      ```powershell
      .\run.ps1 -Suite nb03
      .\run.ps1 -Suite qwen-zeroshot
@@ -53,21 +53,30 @@ Saat pengguna membuka repositori ini dan meminta "jalankan semua" / "bantu runni
 ## Aturan Penyesuaian VRAM
 
 - Jika **VRAM GPU <= 12 GB** atau muncul error `CUDA out of memory`:
-  - `03_yolov11_paddleocr_p1_p5.ipynb`: turunkan parameter `batch` YOLOv11m menjadi `8` (atau `4` jika masih OOM).
-  - Notebook `04_*` (Qwen2-VL): turunkan `MAX_PIXELS` menjadi `512 * 28 * 28` atau `768 * 28 * 28`.
+  - `notebooks/03_yolo_ocr/03_yolov11_paddleocr_p1_p5.ipynb`: pada sel `YOLO_CFG`, ubah `"batch": 16 if CUDA else 2` menjadi `8` (atau `4` jika masih OOM).
+  - Notebook `04_*` (`04_qwen2_vl_zeroshot_baseline.ipynb`, `04a_qwen2_vl_qlora_train.ipynb`, `04b_qwen2_vl_qlora_eval.ipynb`): pada sel konfigurasi, ubah `MAX_PIXELS = 1024 * 28 * 28` menjadi `512 * 28 * 28` atau `768 * 28 * 28` (`MIN_PIXELS = 256 * 28 * 28`).
   - Catat perubahan parameter yang dilakukan agar pemilik repo tahu konfigurasi persisnya.
 - Seluruh notebook sudah otomatis mendeteksi `dataset/sociolla_katalog` atau membaca env `SOCIOLLA_DATASET_DIR`.
+
+## Catatan Dependensi Penting
+
+- `nb03` membutuhkan `paddleocr>=2.7,<3` (jangan pakai PaddleOCR 3.x karena API berbeda).
+- `nb04` (QLoRA) membutuhkan `unsloth`, `transformers==4.57.6`, `qwen-vl-utils`, serta `--no-deps trl==0.22.2 torchao>=0.16.0`.
+- Pastikan `torch` yang terpasang mendukung CUDA (`python -c "import torch; print(torch.cuda.is_available())"`).
+- `04b_qwen2_vl_qlora_eval.ipynb` membaca adapter dari `outputs/models/qwen2vl-qlora-sociolla/` hasil `04a_qwen2_vl_qlora_train.ipynb`.
 
 ## Batasan Wajib (Guardrails)
 
 - **Jangan ubah** file di dalam `dataset/sociolla_katalog/`.
 - **Jangan hardcode** atau commit API key, token Hugging Face, `kaggle.json`, `.env`, atau file bobot besar (`*.pt`, `*.zip`).
 - **Jangan mengarang metrik.** Laporkan hanya angka dan error yang benar-benar muncul dari output eksekusi.
-- Jika suatu notebook gagal karena OOM/dependensi, perbaiki penyebab minimalnya lalu jalankan ulang hanya suite yang gagal dengan `-SkipDone`.
+- Jika suatu notebook gagal karena OOM/dependensi, periksa `outputs/logs/<nama_notebook>.log`, perbaiki penyebab minimalnya, lalu jalankan ulang hanya suite yang gagal dengan `-SkipDone`.
 
 ## Hasil yang Harus Dikirim Balik ke Pemilik Repo
 
 Setelah selesai, rangkum status `PASS`/`FAIL` tiap notebook beserta VRAM GPU dan perubahan parameter (jika ada), lalu sarankan pengguna mengirim kembali:
 - `outputs/run_summary.json`
 - `outputs/executed/*.ipynb`
-- Folder metrik/hasil tambahan yang terbuat (misal `outputs/`, `work_p1_p5/`, `runs/`, `adapters/` bila diminta).
+- `outputs/tables/`, `outputs/figures/`, dan `outputs/logs/`
+- `outputs/models/qwen2vl-qlora-sociolla/` (atau `.zip`-nya bila diminta pemilik repo)
+- `work_p1_p5/` atau `runs/` bila diminta pemilik repo
